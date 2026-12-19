@@ -1,1 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>القياسات</title>
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
+  <!-- ======================= VIEW 1: HOME ======================= -->
+  <section id="view-home" class="view">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="icon-192.png" alt="القياسات" class="brand-icon">
+        <div>
+          <h1 class="topbar-title">القياسات</h1>
+          <p class="topbar-subtitle">حاسبة ونوتة قياسات تلقائية</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnHomeTheme" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg id="iconThemeSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconThemeMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnOpenSettings" title="الإعدادات والنسخ الاحتياطي" aria-label="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="home-stats-strip">
+        <div class="stat-pill">
+          <span class="stat-label">عدد النوتات</span>
+          <span class="stat-value neutral ltr" id="homeNotesCount">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">إجمالي الأمتار</span>
+          <span class="stat-value ltr" id="homeTotalArea">0 m²</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="ابحث بالاسم، الموقع، القسم أو الملاحظة...">
+        <button id="btnClearSearch" class="search-clear hidden" aria-label="مسح البحث">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="chips-row" id="homeFilterChips">
+        <button class="chip active" data-filter="all">الكل</button>
+        <button class="chip" data-filter="fav">المفضلة ⭐</button>
+        <button class="chip" data-filter="جاري">جاري العمل</button>
+        <button class="chip" data-filter="منجز">منجز</button>
+        <button class="chip" data-filter="غير مصنف">غير مصنف</button>
+      </div>
+
+      <button class="quick-paste-btn" id="btnHomePasteImport">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          <path d="M9 14h6M9 10h6"></path>
+        </svg>
+        لصق نوتة قياسات قديمة وحسابها تلقائياً
+      </button>
+
+      <div id="notesList" class="notes-list"></div>
+
+      <div id="homeEmptyState" class="empty-state hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="9" y1="15" x2="15" y2="15"></line>
+          <line x1="12" y1="12" x2="12" y2="18"></line>
+        </svg>
+        <h3 id="emptyTitle">لا توجد نوتات مطابقة</h3>
+        <p id="emptySub">اضغط «قياس جديد» لبدء تسجيل وحساب القياسات تلقائياً</p>
+      </div>
+    </main>
+
+    <button class="fab" id="btnNewNote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      قياس جديد
+    </button>
+  </section>
+
+  <!-- ======================= VIEW 2: NOTE EDITOR ======================= -->
+  <section id="view-note" class="view view-note hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button class="icon-btn" id="btnNoteBack" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div>
+          <h2 class="topbar-title" id="noteTopTitle">نوتة قياس</h2>
+          <p class="topbar-subtitle" id="noteSavedStatus">محفوظ تلقائياً</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnNoteTopFreeform" title="وضع النوتة الحرة" aria-label="وضع النوتة الحرة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnNoteTopShare" title="مشاركة أو نسخ" aria-label="مشاركة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="note-meta-card">
+        <input type="text" id="noteTitleInput" class="title-input" placeholder="اسم العميل أو الموقع (مثال: باسم الشكيلي - جبرين)">
+        <div class="meta-row">
+          <input type="date" id="noteDateInput" class="date-input" aria-label="التاريخ">
+          <select id="noteFolderSelect" class="select-input" aria-label="الحالة">
+            <option value="غير مصنف">غير مصنف</option>
+            <option value="جاري">جاري العمل</option>
+            <option value="منجز">منجز</option>
+          </select>
+        </div>
+        <input type="text" id="noteGeneralInput" class="general-note-input" placeholder="ملاحظة عامة عن الموقع (اختياري)...">
+      </div>
+
+      <div id="noteCostBar" class="cost-bar hidden">
+        <div class="cost-input-group">
+          <span>سعر المتر:</span>
+          <input type="number" step="any" min="0" inputmode="decimal" id="notePriceInput" class="cost-input" placeholder="0.000">
+          <span>ر.ع</span>
+        </div>
+        <div class="cost-total-val ltr" id="noteCostTotal">0.000 ر.ع</div>
+      </div>
+
+      <div id="sectionsContainer"></div>
+
+      <div class="add-section-card">
+        <p class="add-section-label">إضافة قسم جديد:</p>
+        <div class="chips-row" id="quickSectionPresets" style="margin-bottom: 0;"></div>
+        <div class="add-section-custom-row">
+          <input type="text" id="customSectionInput" class="add-section-input" placeholder="أو اكتب اسم قسم آخر (مثل: المجلس)...">
+          <button class="btn-primary" id="btnAddCustomSection">إضافة</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Bar (Grand Total + Share / Favourite / Freeform / More) -->
+    <div class="note-bottom-bar">
+      <div class="grand-total-strip">
+        <div>
+          <span class="grand-total-label">المجموع الكلي:</span>
+          <span class="grand-total-cost ltr hidden" id="bottomCostBadge"></span>
+        </div>
+        <button id="btnCopyGrandTotal" class="grand-total-value ltr" title="اضغط لنسخ المجموع">0 m²</button>
+      </div>
+      <div class="bottom-tools-row">
+        <button class="bottom-tool-btn" id="btnBottomShare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>مشاركة</span>
+        </button>
+        <button class="bottom-tool-btn" id="btnBottomFav">
+          <svg id="noteFavIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>مفضلة</span>
+        </button>
+        <button class="bottom-tool-btn" id="btnBottomFreeform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>نوتة حرة</span>
+        </button>
+        <button class="bottom-tool-btn" id="btnBottomMore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="5" r="1.3"></circle>
+            <circle cx="12" cy="12" r="1.3"></circle>
+            <circle cx="12" cy="19" r="1.3"></circle>
+          </svg>
+          <span>المزيد</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= VIEW 3: FREEFORM NOTEPAD / IMPORT ======================= -->
+  <section id="view-freeform" class="view view-sub hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button class="icon-btn" id="btnFreeformBack" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div>
+          <h2 class="topbar-title" id="freeformTitle">وضع النوتة الحرة</h2>
+          <p class="topbar-subtitle">اكتب أو الصق القياسات ويحسبها مباشرة</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn accent" id="btnFreeformSaveTop" title="حفظ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="freeform-help">
+        اكتب اسم القسم متبوعاً بنقطتين مثل <strong>الحمامات:</strong> ثم كل قياس في سطر مثل <span class="ltr"><strong>4*2.50</strong></span> أو <span class="ltr"><strong>5.9*4.4 (بيسكو ريبير)</strong></span>. عند لصق نوتة قديمة سيتم تجاهل أسطر المجموع السابقة وإعادة الحساب وتنبيهك لأي فرق.
+      </div>
+
+      <div id="freeformNewTitleWrap" class="note-meta-card hidden">
+        <input type="text" id="freeformNewTitleInput" class="title-input" placeholder="عنوان النوتة الجديدة (مثال: اسم العميل)">
+      </div>
+
+      <textarea id="freeformTextarea" class="freeform-textarea" placeholder="الحمامات:
+4*2.50
+2.30*2.20
+
+البلكونة:
+5.30*5.30 (بيسكو ريبير)
+
+السطح:
+15.80*9.70"></textarea>
+
+      <div class="freeform-actions">
+        <button class="btn-secondary" id="btnFreeformClear">مسح النص</button>
+        <button class="btn-green" id="btnFreeformApply">حفظ وتطبيق في النوتة</button>
+      </div>
+
+      <div class="freeform-preview-card">
+        <div class="freeform-preview-header">
+          <strong style="font-size:0.9rem;">المعاينة المحسوبة مباشرة</strong>
+          <strong class="ltr" style="color:var(--green); font-size:1.1rem;" id="freeformPreviewTotal">0 m²</strong>
+        </div>
+        <div id="freeformPreviewStats" style="font-size:0.75rem; color:var(--text-3); margin-bottom:6px;"></div>
+        <div id="freeformPreviewLines" class="freeform-preview-lines"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ======================= VIEW 4: SETTINGS & BACKUP ======================= -->
+  <section id="view-settings" class="view view-sub hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button class="icon-btn" id="btnSettingsBack" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <h2 class="topbar-title">الإعدادات والنسخ الاحتياطي</h2>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="settings-group">
+        <h3>المظهر والعرض</h3>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">وضع الشاشة</div>
+            <div class="setting-sub">الأسود يوفر البطارية، والفاتح أوضح تحت الشمس</div>
+          </div>
+          <div class="segmented" id="segTheme">
+            <button class="seg-btn active" data-val="dark">داكن</button>
+            <button class="seg-btn" data-val="light">فاتح</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">رمز الوحدة</div>
+            <div class="setting-sub">يظهر بجانب النواتج وفي المشاركة</div>
+          </div>
+          <div class="segmented" id="segUnit">
+            <button class="seg-btn" data-val="m²">m²</button>
+            <button class="seg-btn" data-val="m">m</button>
+            <button class="seg-btn" data-val="م²">م²</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">الأرقام العشرية</div>
+            <div class="setting-sub">تلقائي يخفي الأصفار الزائدة مثل 10 و 75.6</div>
+          </div>
+          <div class="segmented" id="segDecimals">
+            <button class="seg-btn" data-val="auto">تلقائي</button>
+            <button class="seg-btn" data-val="fixed2">رقمين</button>
+            <button class="seg-btn" data-val="auto3">3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>الأقسام السريعة</h3>
+        <div id="settingsSectionPresets" class="preset-tags-wrap"></div>
+        <div class="add-section-custom-row">
+          <input type="text" id="newPresetSectionInput" class="add-section-input" placeholder="إضافة قسم سريع جديد...">
+          <button class="btn-primary" id="btnAddPresetSection">إضافة</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>الملاحظات السريعة</h3>
+        <div id="settingsNotePresets" class="preset-tags-wrap"></div>
+        <div class="add-section-custom-row">
+          <input type="text" id="newPresetNoteInput" class="add-section-input" placeholder="مثل: بيسكو ريبير، طبقة ثانية...">
+          <button class="btn-primary" id="btnAddPresetNote">إضافة</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>النسخ الاحتياطي والاستعادة (محلياً)</h3>
+        <div class="backup-btns">
+          <button class="btn-primary" id="btnExportJsonFile">تنزيل ملف نسخة احتياطية (JSON)</button>
+          <button class="btn-secondary" id="btnCopyBackupText">نسخ كود النسخة الاحتياطية</button>
+          <label class="btn-secondary" style="cursor:pointer;">
+            استعادة من ملف JSON
+            <input type="file" id="importJsonFileInput" accept=".json,application/json,text/plain" class="hidden">
+          </label>
+          <button class="btn-secondary" id="btnOpenPasteBackup">استعادة بلصق كود النسخة</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>إدارة البيانات</h3>
+        <button class="btn-danger" id="btnResetDemoData" style="width:100%;">مسح جميع النوتات</button>
+      </div>
+
+      <div class="version-footer">
+        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.0.0</span> • يعمل بدون إنترنت بالكامل
+      </div>
+    </main>
+  </section>
+
+  <!-- ======================= MODALS ======================= -->
+
+  <!-- Edit Measurement Item Modal -->
+  <div id="modal-edit-item" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title">
+        <span>تعديل القياس</span>
+        <button class="mini-icon-btn" data-close-modal="modal-edit-item" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </h3>
+
+      <div id="editDimsFields">
+        <label class="field-label">الأبعاد (الطول × العرض)</label>
+        <div class="add-dims-row">
+          <input type="text" inputmode="decimal" id="editLenInput" class="dim-input" placeholder="الطول">
+          <span class="dim-times">×</span>
+          <input type="text" inputmode="decimal" id="editWidInput" class="dim-input" placeholder="العرض">
+        </div>
+      </div>
+
+      <div id="editFormulaField" class="hidden">
+        <label class="field-label">المعادلة الحرة</label>
+        <input type="text" id="editExprInput" class="formula-input" style="width:100%;" placeholder="مثال: (4+2)*2.5">
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="extras-toggle-btn" id="btnEditToggleMode">التبديل لمعادلة حرة</button>
+        <span class="live-preview-pill ltr" id="editLiveResult">= 0 m²</span>
+      </div>
+
+      <div class="extras-row">
+        <div class="qty-wrap">
+          <span>العدد:</span>
+          <input type="number" min="1" max="9999" inputmode="numeric" id="editQtyInput" class="qty-input" value="1">
+        </div>
+        <button class="deduct-toggle" id="btnEditDeductToggle">− خصم مساحة</button>
+      </div>
+
+      <div>
+        <label class="field-label">ملاحظة (اختياري)</label>
+        <input type="text" id="editNoteInput" class="note-inline-input" style="width:100%; padding:9px 11px;" placeholder="مثال: بيسكو ريبير">
+        <div id="editNoteChips" class="chips-row" style="margin-top:7px; margin-bottom:0;"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="btn-danger" id="btnEditDeleteItem">حذف</button>
+        <button class="btn-green" id="btnEditSaveItem" style="flex:1;">حفظ التعديل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share / Copy Modal -->
+  <div id="modal-share" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title">
+        <span>مشاركة ونسخ القياسات</span>
+        <button class="mini-icon-btn" data-close-modal="modal-share" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </h3>
+      <textarea id="sharePreviewTextarea" class="share-preview-box" readonly></textarea>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-green" id="btnShareCopyAll" style="flex:1;">نسخ النص كاملاً</button>
+        <button class="btn-primary" id="btnShareNative">مشاركة</button>
+      </div>
+      <button class="btn-secondary" id="btnShareCopyTotalOnly">نسخ المجموع فقط</button>
+    </div>
+  </div>
+
+  <!-- Menu Sheet -->
+  <div id="modal-menu" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title">
+        <span id="menuModalTitle">خيارات النوتة</span>
+        <button class="mini-icon-btn" data-close-modal="modal-menu" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </h3>
+      <div id="menuModalList" class="menu-list"></div>
+    </div>
+  </div>
+
+  <!-- Text Input Prompt Modal (replaces native window.prompt) -->
+  <div id="modal-prompt" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title" id="promptModalTitle">إدخال</h3>
+      <input type="text" id="promptModalInput" class="add-section-input" style="width:100%;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" id="btnPromptCancel" style="flex:1;">إلغاء</button>
+        <button class="btn-primary" id="btnPromptOk" style="flex:1;">موافق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (replaces native window.confirm) -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title" id="confirmModalTitle">تأكيد</h3>
+      <p id="confirmModalMessage" style="margin:0; color:var(--text-2); font-size:0.92rem; line-height:1.55;"></p>
+      <div id="confirmActionsRow" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- Paste Backup JSON Modal -->
+  <div id="modal-backup-text" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title">
+        <span>استعادة من كود JSON</span>
+        <button class="mini-icon-btn" data-close-modal="modal-backup-text" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </h3>
+      <textarea id="backupPasteTextarea" class="freeform-textarea" style="min-height:180px; direction:ltr; text-align:left; font-size:0.82rem;" placeholder='{"schemaVersion":1,"notes":[...]}'></textarea>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" id="btnBackupMerge" style="flex:1;">دمج مع الحالي</button>
+        <button class="btn-primary" id="btnBackupReplace" style="flex:1;">استبدال الكل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Undo Snackbar -->
+  <div id="toast" class="toast hidden">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden">تراجع</button>
+  </div>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
