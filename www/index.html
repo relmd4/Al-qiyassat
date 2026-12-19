@@ -3,11 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#000000" id="metaThemeColor">
+  <meta name="theme-color" content="#121518" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
   <title>القياسات</title>
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
+  <style id="alqiyassat-v11-overrides">
+    /* === 1) Scroll & Layout Fix (Honor 90 Lite / Android WebView) === */
+    html,
+    body {
+      height: 100% !important;
+      max-height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
+    section.view {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+
+    .hidden,
+    section.view.hidden,
+    .modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    section.view > header.topbar {
+      flex: 0 0 auto !important;
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      z-index: 30 !important;
+      box-sizing: border-box !important;
+    }
+
+    section.view > main.container {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      height: auto !important;
+      max-height: none !important;
+      width: 100% !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      overscroll-behavior-y: contain !important;
+      box-sizing: border-box !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    section.view > main.container > *,
+    #sectionsContainer > *,
+    #notesList > * {
+      flex-shrink: 0 !important;
+    }
+
+    #sectionsContainer,
+    #notesList {
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+    }
+
+    .note-card,
+    .note-meta-card,
+    .section-card,
+    .add-section-card {
+      touch-action: pan-y;
+    }
+
+    #view-home > main.container {
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    #view-note > main.container {
+      padding-bottom: 30px !important;
+    }
+
+    #view-freeform > main.container,
+    #view-settings > main.container {
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    section.view-note > .note-bottom-bar {
+      flex: 0 0 auto !important;
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      z-index: 30 !important;
+      box-sizing: border-box !important;
+    }
+
+    .chips-row {
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-x pan-y !important;
+    }
+
+    .chips-row * {
+      touch-action: pan-x pan-y !important;
+    }
+
+    .modal-sheet {
+      max-height: 88% !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+    }
+
+    .freeform-textarea,
+    .share-preview-box {
+      touch-action: pan-y !important;
+    }
+
+    /* === 2) Calm Matte Dark Theme (Anti-Glow, preserves Light Mode) === */
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) {
+      --bg: #121518;
+      --bg-0: #121518;
+      --bg-1: #161a1f;
+      --bg-2: #1c2127;
+      --bg-card: #1a1e23;
+      --bg-elevated: #20252c;
+      --bg-input: #14171b;
+      --surface: #1a1e23;
+      --surface-1: #161a1f;
+      --surface-2: #20252c;
+      --card: #1a1e23;
+      --card-bg: #1a1e23;
+      --topbar-bg: #15181c;
+      --bar-bg: #15181c;
+      --border: #262c34;
+      --border-subtle: #22272f;
+      --line: #262c34;
+      --text: #dcdfe4;
+      --text-1: #dcdfe4;
+      --text-2: #9aa2ad;
+      --text-3: #7c8591;
+      --muted: #7c8591;
+      --green: #64a889;
+      --green-dim: rgba(100, 168, 137, 0.13);
+      --green-soft: rgba(100, 168, 137, 0.13);
+      --green-bg: rgba(100, 168, 137, 0.13);
+      --green-border: rgba(100, 168, 137, 0.28);
+      --yellow: #b8933c;
+      --amber: #b8933c;
+      --gold: #b8933c;
+      --accent: #b8933c;
+      --accent-soft: rgba(184, 147, 60, 0.13);
+      --accent-bg: rgba(184, 147, 60, 0.13);
+      --accent-dim: rgba(184, 147, 60, 0.13);
+      --primary: #b8933c;
+      --primary-bg: #b8933c;
+      --primary-soft: rgba(184, 147, 60, 0.13);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --glow: none;
+      background-color: #121518 !important;
+      color: #dcdfe4 !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) section.view {
+      background-color: #121518 !important;
+      color: #dcdfe4 !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .topbar,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .note-bottom-bar {
+      background-color: #15181c !important;
+      border-color: #262c34 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .brand-icon {
+      filter: brightness(0.84) saturate(0.75) !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .topbar-title {
+      color: #dcdfe4 !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .topbar-subtitle,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .stat-label {
+      color: #8e97a3 !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .stat-pill,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .note-card,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .note-meta-card,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .section-card,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .add-section-card,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .freeform-preview-card,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .settings-group,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .quick-paste-btn {
+      background-color: #1a1e23 !important;
+      border-color: #262c34 !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .modal-sheet {
+      background-color: #1a1e23 !important;
+      border-color: #2a313b !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .search-box,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .title-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .date-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .select-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .general-note-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .add-section-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .freeform-textarea,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .dim-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .formula-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .qty-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .note-inline-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .cost-input,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .share-preview-box,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .segmented {
+      background-color: #14171b !important;
+      border-color: #2a313b !important;
+      color: #dcdfe4 !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) input:focus,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) textarea:focus,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) select:focus {
+      border-color: #7d6b3c !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) ::placeholder {
+      color: #6e7782 !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .stat-value:not(.neutral),
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .cost-total-val,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .live-preview-pill {
+      color: #64a889 !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .stat-value.neutral {
+      color: #dcdfe4 !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .grand-total-value {
+      background-color: rgba(100, 168, 137, 0.12) !important;
+      border-color: rgba(100, 168, 137, 0.25) !important;
+      color: #64a889 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .chip.active,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .seg-btn.active,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .btn-primary,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .icon-btn.accent {
+      background-color: #b8933c !important;
+      border-color: #b8933c !important;
+      color: #141619 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .fab {
+      background-color: #b8933c !important;
+      border-color: #b8933c !important;
+      color: #141619 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38) !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .btn-green {
+      background-color: #529174 !important;
+      border-color: #529174 !important;
+      color: #111417 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .btn-secondary,
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .chip:not(.active) {
+      background-color: #20252c !important;
+      border-color: #2d343e !important;
+      color: #c5cbd3 !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .icon-btn:not(.accent),
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) .bottom-tool-btn {
+      color: #adb5c1 !important;
+      box-shadow: none !important;
+    }
+
+    html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) * {
+      text-shadow: none !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -365,7 +684,7 @@
       </div>
 
       <div class="version-footer">
-        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.0.0</span> • يعمل بدون إنترنت بالكامل
+        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.1.0</span> • يعمل بدون إنترنت بالكامل
       </div>
     </main>
   </section>
@@ -497,6 +816,284 @@
     <button id="toastUndoBtn" class="toast-undo hidden">تراجع</button>
   </div>
 
+    <script id="alqiyassat-v11-boot">
+    (function () {
+      var STATE_KEY = 'al_qiyassat_v1_state';
+      var CLEAN_FLAG = 'al_qiyassat_v11_demo_removed';
+      var DEMO_REFS = [
+        { title: 'وقاص الهنائي', date: '2026-12-13', sections: 3, items: 1 },
+        { title: 'باسم عبد السلام الشكيلي جبرين 3', date: '2026-11-04', sections: 4, items: 8 }
+      ];
+
+      function countItems(note) {
+        if (!note || !Array.isArray(note.sections)) return 0;
+        var total = 0;
+        for (var i = 0; i < note.sections.length; i++) {
+          var sec = note.sections[i];
+          if (sec && Array.isArray(sec.items)) total += sec.items.length;
+        }
+        return total;
+      }
+
+      function isDemoNote(note) {
+        if (!note || typeof note !== 'object') return false;
+        if (typeof note.id === 'string' && /^(demo|seed)[-_]/i.test(note.id)) return true;
+        var t = String(note.title || '').trim();
+        var d = String(note.date || '').trim();
+        var sc = Array.isArray(note.sections) ? note.sections.length : 0;
+        var ic = countItems(note);
+        for (var i = 0; i < DEMO_REFS.length; i++) {
+          var ref = DEMO_REFS[i];
+          if (t === ref.title && d === ref.date && sc === ref.sections && ic === ref.items) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // 1) Prevent pre-filled demo notes on fresh install & remove untouched demo notes once on existing install
+      try {
+        var raw = localStorage.getItem(STATE_KEY);
+        if (raw === null || raw === '') {
+          localStorage.setItem(STATE_KEY, JSON.stringify({
+            schemaVersion: 1,
+            settings: {
+              theme: 'dark',
+              unit: 'm²',
+              decimals: 'auto',
+              sectionPresets: ['الحمامات', 'البلكونة', 'السطح', 'منطقة المغسلة', 'الستور', 'المجلس', 'الصالة', 'المطبخ', 'الغرفة'],
+              notePresets: ['بيسكو ريبير', 'طبقة ثانية', 'بدون خصم']
+            },
+            notes: []
+          }));
+          localStorage.setItem(CLEAN_FLAG, '1');
+        } else if (!localStorage.getItem(CLEAN_FLAG)) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.notes)) {
+            var kept = parsed.notes.filter(function (n) { return !isDemoNote(n); });
+            if (kept.length !== parsed.notes.length) {
+              parsed.notes = kept;
+              localStorage.setItem(STATE_KEY, JSON.stringify(parsed));
+            }
+          }
+          localStorage.setItem(CLEAN_FLAG, '1');
+        }
+      } catch (e) {}
+
+      // 2) Keep Android status bar theme-color soft matte instead of pitch black (#000000)
+      try {
+        var meta = document.getElementById('metaThemeColor');
+        function softenMeta() {
+          if (!meta) return;
+          var c = String(meta.getAttribute('content') || '').trim().toLowerCase();
+          if (c === '#000' || c === '#000000' || c === '#050505' || c === '#0a0a0a' || c === 'black') {
+            meta.setAttribute('content', '#121518');
+          }
+        }
+        softenMeta();
+        if (meta && typeof MutationObserver !== 'undefined') {
+          new MutationObserver(softenMeta).observe(meta, { attributes: true, attributeFilter: ['content'] });
+        }
+      } catch (e) {}
+
+      // 3) Auto-soften any remaining neon green / neon yellow / glow shadows / pure black rules from styles.css (dark mode only)
+      function parseColor(str) {
+        if (!str) return null;
+        var s = String(str).trim().toLowerCase();
+        if (s.charAt(0) === '#') {
+          var h = s.slice(1);
+          if (h.length === 3) {
+            return {
+              r: parseInt(h[0] + h[0], 16),
+              g: parseInt(h[1] + h[1], 16),
+              b: parseInt(h[2] + h[2], 16),
+              a: 1
+            };
+          }
+          if (h.length === 6 || h.length === 8) {
+            return {
+              r: parseInt(h.slice(0, 2), 16),
+              g: parseInt(h.slice(2, 4), 16),
+              b: parseInt(h.slice(4, 6), 16),
+              a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1
+            };
+          }
+        }
+        var m = s.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(\d+(?:\.\d+)?))?\s*\)$/);
+        if (m) {
+          return {
+            r: Math.min(255, Math.max(0, parseFloat(m[1]))),
+            g: Math.min(255, Math.max(0, parseFloat(m[2]))),
+            b: Math.min(255, Math.max(0, parseFloat(m[3]))),
+            a: m[4] !== undefined ? parseFloat(m[4]) : 1
+          };
+        }
+        return null;
+      }
+
+      function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        var max = Math.max(r, g, b), min = Math.min(r, g, b);
+        var h = 0, s = 0, l = (max + min) / 2;
+        if (max !== min) {
+          var d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+          else if (max === g) h = ((b - r) / d + 2);
+          else h = ((r - g) / d + 4);
+          h *= 60;
+        }
+        return { h: h, s: s, l: l };
+      }
+
+      function softenColor(prop, rawVal) {
+        var c = parseColor(rawVal);
+        if (!c) return null;
+        var hsl = rgbToHsl(c.r, c.g, c.b);
+        var isBg = (prop === 'background' || prop === 'background-color');
+        var isBorder = prop.indexOf('border') === 0 || prop === 'outline-color';
+        var isColor = (prop === 'color' || prop === 'fill' || prop === 'stroke');
+
+        if (isBg && c.a >= 0.9 && hsl.l <= 0.04) {
+          return '#121518';
+        }
+        if (isColor && c.a >= 0.9 && hsl.s <= 0.1 && hsl.l >= 0.96) {
+          return '#dcdfe4';
+        }
+        if (hsl.h >= 100 && hsl.h <= 185 && hsl.s >= 0.42 && hsl.l >= 0.34) {
+          if (c.a < 0.85) {
+            if (isBorder) return 'rgba(100, 168, 137, 0.26)';
+            return 'rgba(100, 168, 137, ' + Math.min(c.a, 0.13).toFixed(2) + ')';
+          }
+          if (isBg) return '#529174';
+          if (isBorder) return 'rgba(100, 168, 137, 0.32)';
+          return '#64a889';
+        }
+        if (hsl.h >= 34 && hsl.h <= 68 && hsl.s >= 0.5 && hsl.l >= 0.4) {
+          if (c.a < 0.85) {
+            if (isBorder) return 'rgba(184, 147, 60, 0.28)';
+            return 'rgba(184, 147, 60, ' + Math.min(c.a, 0.13).toFixed(2) + ')';
+          }
+          if (isBg) return '#b8933c';
+          if (isBorder) return '#9c7d34';
+          return '#c4a353';
+        }
+        return null;
+      }
+
+      function hasColoredGlow(shadowStr) {
+        if (!shadowStr || shadowStr === 'none') return false;
+        var re = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/gi;
+        var m;
+        while ((m = re.exec(shadowStr)) !== null) {
+          var a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+          var hsl = rgbToHsl(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+          if (a > 0.06 && hsl.s > 0.25) return true;
+        }
+        return false;
+      }
+
+      var DARK_GUARD = 'html:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode) body:not([data-theme="light"]):not(.light):not(.theme-light):not(.light-mode)';
+
+      function splitSelectors(selText) {
+        var out = [], buf = '', depth = 0;
+        for (var i = 0; i < selText.length; i++) {
+          var ch = selText.charAt(i);
+          if (ch === '(' || ch === '[') depth++;
+          else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+          if (ch === ',' && depth === 0) {
+            if (buf.trim()) out.push(buf.trim());
+            buf = '';
+          } else {
+            buf += ch;
+          }
+        }
+        if (buf.trim()) out.push(buf.trim());
+        return out;
+      }
+
+      function scopeSelector(selText) {
+        var parts = splitSelectors(selText);
+        var mapped = [];
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          if (/light/i.test(p)) continue;
+          if (p === ':root' || p === 'html' || p === 'body' || p === '[data-theme="dark"]' || p === 'html[data-theme="dark"]' || p === 'body[data-theme="dark"]' || p === 'body.dark') {
+            mapped.push(DARK_GUARD);
+          } else if (p.indexOf('body ') === 0 || p.indexOf('html ') === 0 || p.indexOf(':root ') === 0) {
+            mapped.push(DARK_GUARD + p.slice(p.indexOf(' ')));
+          } else if (p.indexOf('[data-theme="dark"] ') === 0) {
+            mapped.push(DARK_GUARD + p.slice(20));
+          } else {
+            mapped.push(DARK_GUARD + ' ' + p);
+          }
+        }
+        return mapped.join(', ');
+      }
+
+      function applyAutoDarkSoftener() {
+        try {
+          if (document.getElementById('alqiyassat-v11-auto-dark')) return;
+          var generated = [];
+          var sheets = document.styleSheets;
+          for (var s = 0; s < sheets.length; s++) {
+            var sheet = sheets[s];
+            if (sheet.ownerNode && sheet.ownerNode.id && sheet.ownerNode.id.indexOf('alqiyassat-v11') === 0) continue;
+            var rules;
+            try { rules = sheet.cssRules || sheet.rules; } catch (err) { continue; }
+            if (!rules) continue;
+            for (var r = 0; r < rules.length; r++) {
+              var rule = rules[r];
+              if (!rule.selectorText || !rule.style) continue;
+              var scoped = scopeSelector(rule.selectorText);
+              if (!scoped) continue;
+              var decls = [];
+              var st = rule.style;
+              for (var k = 0; k < st.length; k++) {
+                var prop = st[k];
+                var val = st.getPropertyValue(prop).trim();
+                if (!val) continue;
+                if (prop.indexOf('--') === 0) {
+                  var propHint = (prop.indexOf('bg') !== -1 || prop.indexOf('surface') !== -1 || prop.indexOf('card') !== -1) ? 'background-color'
+                    : (prop.indexOf('border') !== -1 || prop.indexOf('line') !== -1) ? 'border-color' : 'color';
+                  var sv = softenColor(propHint, val);
+                  if (sv) decls.push(prop + ':' + sv + ' !important');
+                  else if (prop.indexOf('glow') !== -1) decls.push(prop + ':none !important');
+                  else if (prop.indexOf('shadow') !== -1 && hasColoredGlow(val)) decls.push(prop + ':none !important');
+                } else if (prop === 'box-shadow' && hasColoredGlow(val)) {
+                  if (/\bfab\b/i.test(rule.selectorText)) {
+                    decls.push('box-shadow:0 4px 12px rgba(0,0,0,0.38) !important');
+                  } else {
+                    decls.push('box-shadow:none !important');
+                  }
+                } else if (prop === 'text-shadow' && val !== 'none') {
+                  decls.push('text-shadow:none !important');
+                } else if (prop === 'color' || prop === 'background' || prop === 'background-color' || prop === 'border-color' || prop === 'border-top-color' || prop === 'border-right-color' || prop === 'border-bottom-color' || prop === 'border-left-color' || prop === 'fill' || prop === 'stroke') {
+                  var nc = softenColor(prop, val);
+                  if (nc) decls.push(prop + ':' + nc + ' !important');
+                }
+              }
+              if (decls.length > 0) {
+                generated.push(scoped + '{' + decls.join(';') + ';}');
+              }
+            }
+          }
+          if (generated.length > 0) {
+            var styleEl = document.createElement('style');
+            styleEl.id = 'alqiyassat-v11-auto-dark';
+            styleEl.textContent = generated.join('\n');
+            document.head.appendChild(styleEl);
+          }
+        } catch (e) {}
+      }
+
+      if (document.readyState === 'complete') {
+        applyAutoDarkSoftener();
+      } else {
+        window.addEventListener('load', applyAutoDarkSoftener);
+      }
+    })();
+  </script>
   <script src="parser.js"></script>
   <script src="app.js"></script>
 </body>
