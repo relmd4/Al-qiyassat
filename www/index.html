@@ -327,6 +327,189 @@
       text-shadow: none !important;
     }
   </style>
+  <style id="alqiyassat-v12-style">
+    .btn-img-share {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(100, 168, 137, 0.36);
+      background-color: rgba(100, 168, 137, 0.13);
+      color: #64a889;
+      box-shadow: none;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-img-share:active {
+      opacity: 0.85;
+      transform: scale(0.99);
+    }
+    html[data-theme="light"] .btn-img-share,
+    body[data-theme="light"] .btn-img-share,
+    .light .btn-img-share,
+    .theme-light .btn-img-share,
+    .light-mode .btn-img-share {
+      background-color: #edf5f1;
+      border-color: #b7d6c7;
+      color: #1f6b4b;
+    }
+
+    #modal-share-image .modal-sheet {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      max-height: 92% !important;
+      overflow: hidden !important;
+      padding: 16px !important;
+      box-sizing: border-box !important;
+    }
+    #modal-share-image .modal-title {
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+    }
+    .img-modal-toolbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .img-theme-seg {
+      display: inline-flex;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      background-color: #14171b;
+      border: 1px solid #2a313b;
+      flex: 1;
+    }
+    .img-theme-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #9aa2ad;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .img-theme-btn.active {
+      background-color: #b8933c;
+      color: #141619;
+    }
+    .img-cost-toggle {
+      border-radius: 10px;
+      border: 1px solid #2d343e;
+      background-color: #20252c;
+      color: #c5cbd3;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .img-cost-toggle.active {
+      border-color: rgba(100, 168, 137, 0.4);
+      background-color: rgba(100, 168, 137, 0.14);
+      color: #64a889;
+    }
+    html[data-theme="light"] .img-theme-seg,
+    body[data-theme="light"] .img-theme-seg,
+    .light .img-theme-seg,
+    .theme-light .img-theme-seg,
+    .light-mode .img-theme-seg {
+      background-color: #eef1f4;
+      border-color: #d6dce4;
+    }
+    html[data-theme="light"] .img-theme-btn,
+    body[data-theme="light"] .img-theme-btn,
+    .light .img-theme-btn,
+    .theme-light .img-theme-btn,
+    .light-mode .img-theme-btn {
+      color: #4f5966;
+    }
+    html[data-theme="light"] .img-theme-btn.active,
+    body[data-theme="light"] .img-theme-btn.active,
+    .light .img-theme-btn.active,
+    .theme-light .img-theme-btn.active,
+    .light-mode .img-theme-btn.active {
+      background-color: #1f6b4b;
+      color: #ffffff;
+    }
+    html[data-theme="light"] .img-cost-toggle,
+    body[data-theme="light"] .img-cost-toggle,
+    .light .img-cost-toggle,
+    .theme-light .img-cost-toggle,
+    .light-mode .img-cost-toggle {
+      background-color: #f3f5f8;
+      border-color: #d6dce4;
+      color: #3a434e;
+    }
+    html[data-theme="light"] .img-cost-toggle.active,
+    body[data-theme="light"] .img-cost-toggle.active,
+    .light .img-cost-toggle.active,
+    .theme-light .img-cost-toggle.active,
+    .light-mode .img-cost-toggle.active {
+      background-color: #edf5f1;
+      border-color: #a9cebc;
+      color: #1f6b4b;
+    }
+
+    .img-preview-scroll {
+      flex: 1 1 auto;
+      min-height: 140px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      border-radius: 12px;
+      padding: 8px;
+      background-color: #121518;
+      border: 1px solid #262c34;
+    }
+    html[data-theme="light"] .img-preview-scroll,
+    body[data-theme="light"] .img-preview-scroll,
+    .light .img-preview-scroll,
+    .theme-light .img-preview-scroll,
+    .light-mode .img-preview-scroll {
+      background-color: #f1f3f6;
+      border-color: #dde2e8;
+    }
+    #shareImgPreview {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .img-modal-status {
+      flex: 0 0 auto;
+      min-height: 0;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      text-align: center;
+      color: #9aa2ad;
+      margin: 0;
+    }
+    .img-modal-status.hidden {
+      display: none !important;
+    }
+    .img-modal-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+  </style>
 </head>
 <body>
 
@@ -684,7 +867,7 @@
       </div>
 
       <div class="version-footer">
-        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.1.0</span> • يعمل بدون إنترنت بالكامل
+        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.2.0</span> • يعمل بدون إنترنت بالكامل
       </div>
     </main>
   </section>
@@ -755,7 +938,42 @@
         <button class="btn-green" id="btnShareCopyAll" style="flex:1;">نسخ النص كاملاً</button>
         <button class="btn-primary" id="btnShareNative">مشاركة</button>
       </div>
+      <button class="btn-img-share" id="btnShareAsImage" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        مشاركة كصورة نظيفة
+      </button>
       <button class="btn-secondary" id="btnShareCopyTotalOnly">نسخ المجموع فقط</button>
+    </div>
+  </div>
+
+  <!-- Share Clean Note Image Modal -->
+  <div id="modal-share-image" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <h3 class="modal-title">
+        <span>مشاركة كصورة</span>
+        <button class="mini-icon-btn" id="btnCloseShareImage" data-close-modal="modal-share-image" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </h3>
+      <div class="img-modal-toolbar">
+        <div class="img-theme-seg" role="group" aria-label="خلفية الصورة">
+          <button type="button" class="img-theme-btn active" data-img-theme="light">فاتح (نظيف)</button>
+          <button type="button" class="img-theme-btn" data-img-theme="dark">داكن (هادئ)</button>
+        </div>
+        <button type="button" id="btnImgToggleCost" class="img-cost-toggle active hidden">السعر</button>
+      </div>
+      <div class="img-preview-scroll">
+        <img id="shareImgPreview" alt="معاينة صورة النوتة">
+      </div>
+      <p id="shareImgStatus" class="img-modal-status hidden"></p>
+      <div class="img-modal-actions">
+        <button type="button" class="btn-green" id="btnImgShareNow" style="flex:1;">مشاركة الصورة</button>
+        <button type="button" class="btn-secondary" id="btnImgDownloadNow">حفظ PNG</button>
+      </div>
     </div>
   </div>
 
@@ -1038,7 +1256,7 @@
           var sheets = document.styleSheets;
           for (var s = 0; s < sheets.length; s++) {
             var sheet = sheets[s];
-            if (sheet.ownerNode && sheet.ownerNode.id && sheet.ownerNode.id.indexOf('alqiyassat-v11') === 0) continue;
+            if (sheet.ownerNode && sheet.ownerNode.id && sheet.ownerNode.id.indexOf('alqiyassat-v1') === 0) continue;
             var rules;
             try { rules = sheet.cssRules || sheet.rules; } catch (err) { continue; }
             if (!rules) continue;
@@ -1096,5 +1314,930 @@
   </script>
   <script src="parser.js"></script>
   <script src="app.js"></script>
+  <script id="alqiyassat-v12-script">
+    (function () {
+      var FONT_STACK = 'system-ui, "Noto Sans Arabic", "Roboto", "Segoe UI", Tahoma, Arial, sans-serif';
+      var CANVAS_W = 1080;
+      var OUTER_PAD = 36;
+      var CARD_X = OUTER_PAD;
+      var CARD_W = CANVAS_W - OUTER_PAD * 2;
+      var PAD_X = 48;
+      var INNER_L = CARD_X + PAD_X;
+      var INNER_R = CARD_X + CARD_W - PAD_X;
+      var INNER_W = INNER_R - INNER_L;
+      var MAX_CANVAS_H = 12000;
+
+      var THEMES = {
+        light: {
+          outerBg: '#f1f3f6',
+          cardBg: '#ffffff',
+          cardBorder: '#e1e5eb',
+          accentBar: '#2b7a5a',
+          title: '#161a1f',
+          date: '#66707d',
+          metaBg: '#f6f8fa',
+          metaText: '#4f5966',
+          divider: '#edf0f4',
+          secBg: '#f2f5f4',
+          secBorder: '#e2e9e5',
+          secTitle: '#1c242b',
+          secCount: '#64707d',
+          expr: '#27303a',
+          noteText: '#66707d',
+          noteBg: '#f3f5f7',
+          res: '#161a1f',
+          deduct: '#b44343',
+          subBg: '#f8faf9',
+          subLabel: '#4f625a',
+          subVal: '#1f6b4b',
+          totalBg: '#edf5f1',
+          totalBorder: '#c5ded2',
+          totalLabel: '#1b4d38',
+          totalVal: '#1f6b4b',
+          costText: '#3a574b',
+          footer: '#8c96a2',
+          emptyText: '#7a8490'
+        },
+        dark: {
+          outerBg: '#101316',
+          cardBg: '#1a1e23',
+          cardBorder: '#2a313b',
+          accentBar: '#64a889',
+          title: '#e4e7ec',
+          date: '#8e97a3',
+          metaBg: '#15181c',
+          metaText: '#a5adb8',
+          divider: '#252b33',
+          secBg: '#20262d',
+          secBorder: '#2b333d',
+          secTitle: '#dcdfe4',
+          secCount: '#8e97a3',
+          expr: '#c8ced6',
+          noteText: '#9aa2ad',
+          noteBg: '#232931',
+          res: '#e4e7ec',
+          deduct: '#d87575',
+          subBg: '#1e242a',
+          subLabel: '#99b0a6',
+          subVal: '#64a889',
+          totalBg: 'rgba(100, 168, 137, 0.13)',
+          totalBorder: 'rgba(100, 168, 137, 0.30)',
+          totalLabel: '#cbe0d6',
+          totalVal: '#64a889',
+          costText: '#b5cbc1',
+          footer: '#6d7784',
+          emptyText: '#7f8996'
+        }
+      };
+
+      var state = {
+        theme: 'light',
+        showCost: true,
+        data: null,
+        dataUrl: '',
+        blob: null,
+        filename: 'qiyassat-note.png'
+      };
+
+      var btnOpenImg = document.getElementById('btnShareAsImage');
+      var modalImg = document.getElementById('modal-share-image');
+      var modalShare = document.getElementById('modal-share');
+      var btnCloseImg = document.getElementById('btnCloseShareImage');
+      var imgPreview = document.getElementById('shareImgPreview');
+      var statusEl = document.getElementById('shareImgStatus');
+      var btnShareNow = document.getElementById('btnImgShareNow');
+      var btnDownloadNow = document.getElementById('btnImgDownloadNow');
+      var btnToggleCost = document.getElementById('btnImgToggleCost');
+      var themeBtns = modalImg ? modalImg.querySelectorAll('[data-img-theme]') : [];
+
+      if (!btnOpenImg || !modalImg || !imgPreview) return;
+
+      function setStatus(msg) {
+        if (!statusEl) return;
+        if (!msg) {
+          statusEl.textContent = '';
+          statusEl.classList.add('hidden');
+        } else {
+          statusEl.textContent = msg;
+          statusEl.classList.remove('hidden');
+        }
+      }
+
+      function formatUnitSpacing(str) {
+        return String(str || '')
+          .trim()
+          .replace(/(\d)\s*(m²|m2|م²|م2|m|م)$/i, function (_, d, u) {
+            var unit = (u === 'm2') ? 'm²' : (u === 'م2') ? 'م²' : u;
+            return d + ' ' + unit;
+          })
+          .replace(/^=\s*/, '');
+      }
+
+      function formatExprDisplay(str) {
+        return String(str || '')
+          .trim()
+          .replace(/\s*[*×✕]\s*/g, ' × ')
+          .replace(/\s+/g, ' ');
+      }
+
+      function isDateLine(line) {
+        var s = String(line || '').trim();
+        if (!s || s.indexOf('=') !== -1 || s.indexOf(':') !== -1 || s.indexOf('：') !== -1) return false;
+        return /^[\d٠-٩]{1,4}[\/\-][\d٠-٩]{1,2}[\/\-][\d٠-٩]{1,4}$/.test(s);
+      }
+
+      function formatInputDate(val) {
+        var s = String(val || '').trim();
+        var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) return m[3] + '/' + m[2] + '/' + m[1];
+        return s;
+      }
+
+      function isNoteParen(txt) {
+        return /[A-Za-z\u0600-\u06FF]/.test(txt);
+      }
+
+      function extractNotes(str) {
+        var notes = [];
+        var cleaned = String(str || '').replace(/\(([^()]+)\)/g, function (full, inner) {
+          if (isNoteParen(inner)) {
+            notes.push(inner.trim());
+            return ' ';
+          }
+          return full;
+        });
+        return {
+          text: cleaned.replace(/\s+/g, ' ').trim(),
+          note: notes.join(' - ')
+        };
+      }
+
+      function isCostLine(line) {
+        return /(ر\.?\s*ع|سعر\s*المتر|التكلفة|تكلفة|OMR)/i.test(line);
+      }
+
+      function isGrandTotalLine(line) {
+        return /^(المجموع(\s*الكلي)?|الإجمالي|الاجمالي)\s*[:=：]/.test(line);
+      }
+
+      function parseShareData() {
+        var ta = document.getElementById('sharePreviewTextarea');
+        var raw = ta ? String(ta.value || '') : '';
+        var lines = raw.replace(/\r/g, '').split('\n');
+
+        var title = '';
+        var date = '';
+        var generalNotes = [];
+        var sections = [];
+        var currentSec = null;
+        var grandTotal = '';
+        var costLines = [];
+        var firstContentSeen = false;
+
+        function ensureSection(name) {
+          var sec = { name: name || '', items: [], subtotal: '' };
+          sections.push(sec);
+          currentSec = sec;
+          return sec;
+        }
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) continue;
+
+          if (!firstContentSeen) {
+            firstContentSeen = true;
+            if (!isGrandTotalLine(line) && !isCostLine(line) && line.indexOf('=') === -1 && !/[:：]\s*$/.test(line)) {
+              title = line;
+              continue;
+            }
+          }
+
+          if (!date && sections.length === 0 && isDateLine(line)) {
+            date = line;
+            continue;
+          }
+
+          if (isGrandTotalLine(line)) {
+            var gtVal = line.replace(/^[^:=：]+[:=：]\s*/, '').trim();
+            if (gtVal) grandTotal = formatUnitSpacing(gtVal);
+            continue;
+          }
+
+          if (isCostLine(line)) {
+            costLines.push(line);
+            continue;
+          }
+
+          if (/^(ملاحظة|ملاحظه|ملاحظات)\s*[:：]/.test(line)) {
+            var gn = line.replace(/^[^:：]+[:：]\s*/, '').trim();
+            if (gn) generalNotes.push(gn);
+            continue;
+          }
+
+          if (/[:：]\s*$/.test(line) && line.indexOf('=') === -1) {
+            var secName = line.replace(/[:：]\s*$/, '').trim();
+            if (secName) {
+              ensureSection(secName);
+              continue;
+            }
+          }
+
+          if (/^[=≈]/.test(line)) {
+            var subVal = formatUnitSpacing(line.replace(/^[=≈]\s*/, ''));
+            if (currentSec && subVal) {
+              currentSec.subtotal = subVal;
+            }
+            continue;
+          }
+
+          var eqIdx = line.lastIndexOf('=');
+          if (eqIdx > 0) {
+            if (!currentSec) ensureSection('');
+            var rawLeft = line.slice(0, eqIdx).trim();
+            var rawRight = line.slice(eqIdx + 1).trim();
+
+            var leftParsed = extractNotes(rawLeft);
+            var rightParsed = extractNotes(rawRight);
+            var noteParts = [];
+            if (leftParsed.note) noteParts.push(leftParsed.note);
+            if (rightParsed.note) noteParts.push(rightParsed.note);
+
+            var expr = formatExprDisplay(leftParsed.text);
+            var res = formatUnitSpacing(rightParsed.text);
+            var isDeduct = /^[\-−]/.test(expr) || /^[\-−]/.test(res) || /خصم/.test(noteParts.join(' '));
+
+            currentSec.items.push({
+              expr: expr,
+              result: res,
+              note: noteParts.join(' • '),
+              isDeduct: isDeduct
+            });
+            continue;
+          }
+
+          if (sections.length === 0) {
+            generalNotes.push(line);
+          } else {
+            currentSec.items.push({
+              expr: '',
+              result: '',
+              note: line,
+              isPlain: true,
+              isDeduct: false
+            });
+          }
+        }
+
+        var titleInput = document.getElementById('noteTitleInput');
+        if (!title && titleInput && titleInput.value.trim()) {
+          title = titleInput.value.trim();
+        }
+        if (!title) title = 'نوتة قياس';
+
+        var dateInput = document.getElementById('noteDateInput');
+        if (!date && dateInput && dateInput.value.trim()) {
+          date = formatInputDate(dateInput.value.trim());
+        }
+
+        var genInput = document.getElementById('noteGeneralInput');
+        if (genInput && genInput.value.trim()) {
+          var gVal = genInput.value.trim();
+          var exists = generalNotes.some(function (n) { return n === gVal; });
+          if (!exists) generalNotes.push(gVal);
+        }
+
+        var costBar = document.getElementById('noteCostBar');
+        var priceInput = document.getElementById('notePriceInput');
+        var costTotalEl = document.getElementById('noteCostTotal');
+        if (costLines.length === 0 && costBar && !costBar.classList.contains('hidden')) {
+          var pv = priceInput ? parseFloat(priceInput.value) : 0;
+          if (pv > 0) {
+            costLines.push('سعر المتر: ' + priceInput.value.trim() + ' ر.ع');
+            if (costTotalEl && costTotalEl.textContent.trim()) {
+              costLines.push('التكلفة الإجمالية: ' + costTotalEl.textContent.trim());
+            }
+          }
+        }
+
+        var totalBtn = document.getElementById('btnCopyGrandTotal');
+        if (!grandTotal && totalBtn && totalBtn.textContent.trim()) {
+          grandTotal = formatUnitSpacing(totalBtn.textContent.trim());
+        }
+        if (!grandTotal) grandTotal = '0 m²';
+
+        sections = sections.filter(function (s) { return s.items.length > 0; });
+
+        return {
+          title: title,
+          date: date,
+          generalNote: generalNotes.join(' • '),
+          sections: sections,
+          grandTotal: grandTotal,
+          costLines: costLines
+        };
+      }
+
+      function arabicItemsCount(n) {
+        if (n === 1) return '';
+        if (n === 2) return 'قياسان';
+        if (n >= 3 && n <= 10) return n + ' قياسات';
+        return n + ' قياساً';
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        var rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function wrapLines(ctx, text, maxW, maxLines) {
+        var s = String(text || '').trim();
+        if (!s) return [];
+        var words = s.split(/\s+/);
+        var lines = [];
+        var cur = '';
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          var test = cur ? (cur + ' ' + w) : w;
+          if (ctx.measureText(test).width <= maxW || !cur) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = w;
+            if (maxLines && lines.length === maxLines - 1) break;
+          }
+        }
+        if (cur) lines.push(cur);
+        if (maxLines && lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+        }
+        return lines;
+      }
+
+      function buildFilename(data) {
+        var base = String(data.title || 'qiyassat-note')
+          .replace(/[\\\/:*?\x22<>|\r\n]+/g, ' ')
+          .replace(/\s+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48);
+        if (!base) base = 'qiyassat-note';
+        if (data.date) {
+          var d = String(data.date).replace(/[\/\\: ]+/g, '-');
+          return base + '-' + d + '.png';
+        }
+        return base + '.png';
+      }
+
+      function layoutAndRender(data, themeName, showCost) {
+        var t = THEMES[themeName] || THEMES.light;
+        var measureCanvas = document.createElement('canvas');
+        measureCanvas.width = 16;
+        measureCanvas.height = 16;
+        var mctx = measureCanvas.getContext('2d');
+
+        var y = OUTER_PAD;
+        var cardTop = y;
+        y += 6 + 44;
+
+        mctx.font = '700 42px ' + FONT_STACK;
+        var titleLines = wrapLines(mctx, data.title, INNER_W, 3);
+        var titleLineH = 56;
+        var titleYStart = y;
+        y += titleLines.length * titleLineH;
+
+        var dateY = 0;
+        if (data.date) {
+          y += 10;
+          dateY = y;
+          y += 34;
+        }
+
+        var genLines = [];
+        var genBoxY = 0;
+        var genBoxH = 0;
+        if (data.generalNote) {
+          y += 18;
+          mctx.font = '500 24px ' + FONT_STACK;
+          genLines = wrapLines(mctx, data.generalNote, INNER_W - 44, 3);
+          genBoxY = y;
+          genBoxH = genLines.length * 34 + 24;
+          y += genBoxH;
+        }
+
+        y += 28;
+        var headerDividerY = y;
+        y += 30;
+
+        var secLayouts = [];
+        if (data.sections.length === 0) {
+          y += 110;
+        } else {
+          for (var si = 0; si < data.sections.length; si++) {
+            var sec = data.sections[si];
+            var secTop = y;
+            var hasSecHeader = !!sec.name;
+            var secHeaderH = 0;
+            if (hasSecHeader) {
+              secHeaderH = 58;
+              y += secHeaderH + 6;
+            }
+
+            var itemLayouts = [];
+            for (var ii = 0; ii < sec.items.length; ii++) {
+              var it = sec.items[ii];
+              if (it.isPlain) {
+                mctx.font = '500 25px ' + FONT_STACK;
+                var pLines = wrapLines(mctx, it.note, INNER_W - 36, 3);
+                var pH = Math.max(46, pLines.length * 34 + 18);
+                itemLayouts.push({ item: it, y: y, h: pH, noteLines: pLines, exprLines: [] });
+                y += pH;
+                continue;
+              }
+
+              mctx.font = '700 30px ' + FONT_STACK;
+              var resW = mctx.measureText(it.result).width;
+              var maxExprW = Math.max(220, INNER_W - resW - 88);
+
+              mctx.font = '500 29px ' + FONT_STACK;
+              var exprLines = wrapLines(mctx, it.expr, maxExprW, 3);
+              if (exprLines.length === 0) exprLines = [it.expr];
+
+              var noteLines = [];
+              if (it.note) {
+                mctx.font = '500 22px ' + FONT_STACK;
+                noteLines = wrapLines(mctx, it.note, INNER_W - 44, 2);
+              }
+
+              var ih = 16 + exprLines.length * 38 + (noteLines.length > 0 ? (6 + noteLines.length * 29) : 0) + 16;
+              if (ih < 60) ih = 60;
+              itemLayouts.push({ item: it, y: y, h: ih, exprLines: exprLines, noteLines: noteLines });
+              y += ih;
+            }
+
+            var showSubtotal = !!sec.subtotal && sec.items.length >= 2;
+            var subY = 0;
+            var subH = 0;
+            if (showSubtotal) {
+              subY = y + 4;
+              subH = 56;
+              y = subY + subH;
+            }
+
+            secLayouts.push({
+              sec: sec,
+              top: secTop,
+              hasHeader: hasSecHeader,
+              headerH: secHeaderH,
+              items: itemLayouts,
+              showSubtotal: showSubtotal,
+              subY: subY,
+              subH: subH
+            });
+
+            if (si < data.sections.length - 1) {
+              y += 28;
+            }
+          }
+        }
+
+        y += 34;
+        var hasCost = showCost && data.costLines && data.costLines.length > 0;
+        var totalBoxY = y;
+        var totalMainH = 98;
+        var costExtraH = hasCost ? (18 + data.costLines.length * 34 + 14) : 0;
+        var totalBoxH = totalMainH + costExtraH;
+        y += totalBoxH;
+
+        y += 34;
+        var footerY = y + 14;
+        y += 52;
+
+        var cardBottom = y;
+        var cardH = cardBottom - cardTop;
+        var totalH = cardBottom + OUTER_PAD;
+
+        var scale = 1;
+        if (totalH > MAX_CANVAS_H) {
+          scale = MAX_CANVAS_H / totalH;
+        }
+
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(CANVAS_W * scale);
+        canvas.height = Math.round(totalH * scale);
+        var ctx = canvas.getContext('2d');
+        if (scale !== 1) ctx.scale(scale, scale);
+
+        ctx.fillStyle = t.outerBg;
+        ctx.fillRect(0, 0, CANVAS_W, totalH);
+
+        roundRectPath(ctx, CARD_X, cardTop, CARD_W, cardH, 24);
+        ctx.fillStyle = t.cardBg;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = t.cardBorder;
+        ctx.stroke();
+
+        ctx.save();
+        roundRectPath(ctx, CARD_X, cardTop, CARD_W, cardH, 24);
+        ctx.clip();
+        ctx.fillStyle = t.accentBar;
+        ctx.fillRect(CARD_X, cardTop, CARD_W, 8);
+        ctx.restore();
+
+        ctx.font = '700 42px ' + FONT_STACK;
+        ctx.fillStyle = t.title;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (var ti = 0; ti < titleLines.length; ti++) {
+          ctx.fillText(titleLines[ti], INNER_R, titleYStart + ti * titleLineH + titleLineH / 2);
+        }
+
+        if (data.date) {
+          ctx.font = '500 25px ' + FONT_STACK;
+          ctx.fillStyle = t.date;
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(data.date, INNER_R, dateY + 17);
+        }
+
+        if (genLines.length > 0) {
+          roundRectPath(ctx, INNER_L, genBoxY, INNER_W, genBoxH, 12);
+          ctx.fillStyle = t.metaBg;
+          ctx.fill();
+          ctx.font = '500 24px ' + FONT_STACK;
+          ctx.fillStyle = t.metaText;
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          for (var gi = 0; gi < genLines.length; gi++) {
+            ctx.fillText(genLines[gi], INNER_R - 22, genBoxY + 12 + gi * 34 + 17);
+          }
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(INNER_L, headerDividerY);
+        ctx.lineTo(INNER_R, headerDividerY);
+        ctx.strokeStyle = t.divider;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (secLayouts.length === 0) {
+          ctx.font = '500 28px ' + FONT_STACK;
+          ctx.fillStyle = t.emptyText;
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('لا توجد قياسات مضافة بعد', CANVAS_W / 2, headerDividerY + 80);
+        } else {
+          for (var sIdx = 0; sIdx < secLayouts.length; sIdx++) {
+            var sl = secLayouts[sIdx];
+            if (sl.hasHeader) {
+              roundRectPath(ctx, INNER_L, sl.top, INNER_W, sl.headerH, 12);
+              ctx.fillStyle = t.secBg;
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.strokeStyle = t.secBorder;
+              ctx.stroke();
+
+              ctx.font = '700 29px ' + FONT_STACK;
+              ctx.fillStyle = t.secTitle;
+              ctx.direction = 'rtl';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(sl.sec.name, INNER_R - 22, sl.top + sl.headerH / 2);
+
+              var countTxt = arabicItemsCount(sl.sec.items.length);
+              if (countTxt) {
+                ctx.font = '600 23px ' + FONT_STACK;
+                ctx.fillStyle = t.secCount;
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(countTxt, INNER_L + 22, sl.top + sl.headerH / 2);
+              }
+            }
+
+            for (var iIdx = 0; iIdx < sl.items.length; iIdx++) {
+              var il = sl.items[iIdx];
+              var itObj = il.item;
+
+              if (itObj.isPlain) {
+                ctx.font = '500 25px ' + FONT_STACK;
+                ctx.fillStyle = t.noteText;
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                for (var pi = 0; pi < il.noteLines.length; pi++) {
+                  ctx.fillText(il.noteLines[pi], INNER_R - 20, il.y + 9 + pi * 34 + 17);
+                }
+              } else {
+                var centerExprY = il.y + 16 + (il.exprLines.length * 38) / 2;
+                ctx.font = '700 30px ' + FONT_STACK;
+                ctx.fillStyle = itObj.isDeduct ? t.deduct : t.res;
+                ctx.direction = 'ltr';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(itObj.result, INNER_L + 22, centerExprY);
+
+                ctx.font = '500 29px ' + FONT_STACK;
+                ctx.fillStyle = itObj.isDeduct ? t.deduct : t.expr;
+                ctx.direction = 'ltr';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                for (var ei = 0; ei < il.exprLines.length; ei++) {
+                  ctx.fillText(il.exprLines[ei], INNER_R - 22, il.y + 16 + ei * 38 + 19);
+                }
+
+                if (il.noteLines.length > 0) {
+                  var ny = il.y + 16 + il.exprLines.length * 38 + 6;
+                  ctx.font = '500 22px ' + FONT_STACK;
+                  ctx.fillStyle = t.noteText;
+                  ctx.direction = 'rtl';
+                  ctx.textAlign = 'right';
+                  ctx.textBaseline = 'middle';
+                  for (var ni = 0; ni < il.noteLines.length; ni++) {
+                    ctx.fillText(il.noteLines[ni], INNER_R - 22, ny + ni * 29 + 14);
+                  }
+                }
+              }
+
+              if (iIdx < sl.items.length - 1 || sl.showSubtotal) {
+                var divY = il.y + il.h;
+                ctx.beginPath();
+                ctx.moveTo(INNER_L + 16, divY);
+                ctx.lineTo(INNER_R - 16, divY);
+                ctx.strokeStyle = t.divider;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            if (sl.showSubtotal) {
+              roundRectPath(ctx, INNER_L + 4, sl.subY, INNER_W - 8, sl.subH, 10);
+              ctx.fillStyle = t.subBg;
+              ctx.fill();
+
+              var subLabel = (sl.sec.name && sl.sec.name.length <= 22)
+                ? ('مجموع ' + sl.sec.name)
+                : 'مجموع القسم';
+              ctx.font = '600 25px ' + FONT_STACK;
+              ctx.fillStyle = t.subLabel;
+              ctx.direction = 'rtl';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(subLabel, INNER_R - 22, sl.subY + sl.subH / 2);
+
+              ctx.font = '700 29px ' + FONT_STACK;
+              ctx.fillStyle = t.subVal;
+              ctx.direction = 'ltr';
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('= ' + sl.sec.subtotal, INNER_L + 22, sl.subY + sl.subH / 2);
+            }
+          }
+        }
+
+        roundRectPath(ctx, INNER_L, totalBoxY, INNER_W, totalBoxH, 16);
+        ctx.fillStyle = t.totalBg;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = t.totalBorder;
+        ctx.stroke();
+
+        ctx.font = '700 33px ' + FONT_STACK;
+        ctx.fillStyle = t.totalLabel;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('المجموع الكلي', INNER_R - 28, totalBoxY + totalMainH / 2);
+
+        ctx.font = '800 44px ' + FONT_STACK;
+        ctx.fillStyle = t.totalVal;
+        ctx.direction = 'ltr';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(data.grandTotal, INNER_L + 28, totalBoxY + totalMainH / 2);
+
+        if (hasCost) {
+          var cDivY = totalBoxY + totalMainH;
+          ctx.beginPath();
+          ctx.moveTo(INNER_L + 26, cDivY);
+          ctx.lineTo(INNER_R - 26, cDivY);
+          ctx.strokeStyle = t.totalBorder;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.font = '600 23px ' + FONT_STACK;
+          ctx.fillStyle = t.costText;
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (var ci = 0; ci < data.costLines.length; ci++) {
+            ctx.fillText(data.costLines[ci], CANVAS_W / 2, cDivY + 18 + ci * 34 + 14);
+          }
+        }
+
+        ctx.font = '500 20px ' + FONT_STACK;
+        ctx.fillStyle = t.footer;
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('تطبيق القياسات', CANVAS_W / 2, footerY);
+
+        return canvas;
+      }
+
+      function renderPreview() {
+        if (!state.data) state.data = parseShareData();
+
+        var hasCostData = state.data.costLines && state.data.costLines.length > 0;
+        if (btnToggleCost) {
+          if (hasCostData) {
+            btnToggleCost.classList.remove('hidden');
+            btnToggleCost.classList.toggle('active', state.showCost);
+          } else {
+            btnToggleCost.classList.add('hidden');
+          }
+        }
+
+        var canvas = layoutAndRender(state.data, state.theme, state.showCost);
+        state.filename = buildFilename(state.data);
+        state.dataUrl = canvas.toDataURL('image/png');
+        imgPreview.src = state.dataUrl;
+        state.blob = null;
+        if (canvas.toBlob) {
+          canvas.toBlob(function (b) { state.blob = b; }, 'image/png');
+        }
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        var parts = dataUrl.split(',');
+        var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+        var bin = atob(parts[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function openShareImageModal() {
+        setStatus('');
+        state.data = parseShareData();
+        state.showCost = state.data.costLines && state.data.costLines.length > 0;
+
+        if (modalShare) modalShare.classList.add('hidden');
+        modalImg.classList.remove('hidden');
+
+        renderPreview();
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+          document.fonts.ready.then(function () {
+            if (!modalImg.classList.contains('hidden')) renderPreview();
+          }).catch(function () {});
+        }
+      }
+
+      function closeShareImageModal() {
+        modalImg.classList.add('hidden');
+      }
+
+      function triggerBrowserDownload(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+
+      function shareImageNow() {
+        if (!state.dataUrl) return;
+        var blob = state.blob || dataUrlToBlob(state.dataUrl);
+        var fname = state.filename || 'qiyassat-note.png';
+        var shareTitle = (state.data && state.data.title) ? state.data.title : 'القياسات';
+        var base64Data = state.dataUrl.split(',')[1];
+
+        try {
+          if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+            var file = new File([blob], fname, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: shareTitle }).catch(function (err) {
+                if (!err || err.name !== 'AbortError') {
+                  shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle);
+                }
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+
+        shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle);
+      }
+
+      function shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle) {
+        try {
+          var cap = window.Capacitor;
+          var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
+          var sh = cap && cap.Plugins && cap.Plugins.Share;
+          if (fs && sh && fs.writeFile && sh.share) {
+            fs.writeFile({
+              path: fname,
+              data: base64Data,
+              directory: 'CACHE'
+            }).then(function (res) {
+              var uri = res && res.uri;
+              if (!uri) throw new Error('no-uri');
+              return sh.share({ title: shareTitle, files: [uri] }).catch(function () {
+                return sh.share({ title: shareTitle, url: uri });
+              });
+            }).catch(function () {
+              downloadImageNow();
+            });
+            return;
+          }
+        } catch (e) {}
+
+        try {
+          triggerBrowserDownload(blob, fname);
+          setStatus('تم تجهيز الصورة للمشاركة. إذا لم يفتح الحفظ، اضغط مطولاً على الصورة بالأعلى.');
+        } catch (e) {
+          setStatus('اضغط مطولاً على الصورة بالأعلى لحفظها أو مشاركتها.');
+        }
+      }
+
+      function downloadImageNow() {
+        if (!state.dataUrl) return;
+        var blob = state.blob || dataUrlToBlob(state.dataUrl);
+        var fname = state.filename || 'qiyassat-note.png';
+        var base64Data = state.dataUrl.split(',')[1];
+
+        try {
+          var cap = window.Capacitor;
+          var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
+          var isNative = cap && cap.isNativePlatform && cap.isNativePlatform();
+          if (isNative && fs && fs.writeFile) {
+            fs.writeFile({
+              path: 'AlQiyassat/' + fname,
+              data: base64Data,
+              directory: 'DOCUMENTS',
+              recursive: true
+            }).then(function () {
+              setStatus('تم حفظ الصورة في: المستندات / AlQiyassat');
+            }).catch(function () {
+              triggerBrowserDownload(blob, fname);
+              setStatus('تم بدء حفظ الصورة. أو اضغط مطولاً على الصورة لحفظها.');
+            });
+            return;
+          }
+        } catch (e) {}
+
+        try {
+          triggerBrowserDownload(blob, fname);
+          setStatus('تم بدء تنزيل الصورة (' + fname + ') — أو اضغط مطولاً عليها لحفظها.');
+        } catch (e) {
+          setStatus('اضغط مطولاً على الصورة بالأعلى لحفظها.');
+        }
+      }
+
+      btnOpenImg.addEventListener('click', openShareImageModal);
+      if (btnCloseImg) btnCloseImg.addEventListener('click', closeShareImageModal);
+      modalImg.addEventListener('click', function (ev) {
+        if (ev.target === modalImg) closeShareImageModal();
+      });
+
+      for (var i = 0; i < themeBtns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            state.theme = btn.getAttribute('data-img-theme') === 'dark' ? 'dark' : 'light';
+            for (var j = 0; j < themeBtns.length; j++) {
+              themeBtns[j].classList.toggle('active', themeBtns[j] === btn);
+            }
+            setStatus('');
+            renderPreview();
+          });
+        })(themeBtns[i]);
+      }
+
+      if (btnToggleCost) {
+        btnToggleCost.addEventListener('click', function () {
+          state.showCost = !state.showCost;
+          setStatus('');
+          renderPreview();
+        });
+      }
+
+      if (btnShareNow) btnShareNow.addEventListener('click', shareImageNow);
+      if (btnDownloadNow) btnDownloadNow.addEventListener('click', downloadImageNow);
+    })();
+  </script>
 </body>
 </html>
