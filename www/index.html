@@ -504,10 +504,86 @@
     .img-modal-status.hidden {
       display: none !important;
     }
+    .img-modal-status.is-success {
+      color: #64a889;
+      font-weight: 600;
+    }
+    .img-modal-status.is-error {
+      color: #d87575;
+      font-weight: 600;
+    }
+    html[data-theme="light"] .img-modal-status.is-success,
+    body[data-theme="light"] .img-modal-status.is-success,
+    .light .img-modal-status.is-success,
+    .theme-light .img-modal-status.is-success,
+    .light-mode .img-modal-status.is-success {
+      color: #1f6b4b;
+    }
+    html[data-theme="light"] .img-modal-status.is-error,
+    body[data-theme="light"] .img-modal-status.is-error,
+    .light .img-modal-status.is-error,
+    .theme-light .img-modal-status.is-error,
+    .light-mode .img-modal-status.is-error {
+      color: #b44343;
+    }
+    .img-preview-hint {
+      margin: -4px 0 0;
+      font-size: 11.5px;
+      text-align: center;
+      color: var(--text-muted, #8e9691);
+      line-height: 1.3;
+      user-select: none;
+    }
+    #shareImgPreview {
+      cursor: zoom-in;
+    }
     .img-modal-actions {
       flex: 0 0 auto;
       display: flex;
+      flex-direction: column;
+      align-items: stretch;
       gap: 8px;
+    }
+    .img-modal-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .img-modal-actions-row > button {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .img-modal-actions button:disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .img-fullscreen-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 0;
+      background: #141916;
+      cursor: zoom-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .img-fullscreen-viewer.is-light {
+      background: #f6f7f5;
+    }
+    .img-fullscreen-viewer.hidden {
+      display: none !important;
+    }
+    .img-fullscreen-viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: auto;
     }
   </style>
 </head>
@@ -867,7 +943,7 @@
       </div>
 
       <div class="version-footer">
-        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.2.0</span> • يعمل بدون إنترنت بالكامل
+        تطبيق <strong>القياسات</strong> — الإصدار <span class="ltr">1.4.0</span> • يعمل بدون إنترنت بالكامل
       </div>
     </main>
   </section>
@@ -969,12 +1045,20 @@
       <div class="img-preview-scroll">
         <img id="shareImgPreview" alt="معاينة صورة النوتة">
       </div>
+      <p class="img-preview-hint">اضغط على الصورة لفتحها بملء الشاشة</p>
       <p id="shareImgStatus" class="img-modal-status hidden"></p>
       <div class="img-modal-actions">
-        <button type="button" class="btn-green" id="btnImgShareNow" style="flex:1;">مشاركة الصورة</button>
-        <button type="button" class="btn-secondary" id="btnImgDownloadNow">حفظ PNG</button>
+        <button type="button" class="btn-green" id="btnImgShareNow" style="width:100%;">مشاركة الصورة</button>
+        <div class="img-modal-actions-row">
+          <button type="button" class="btn-secondary" id="btnImgCopyNow">نسخ الصورة</button>
+          <button type="button" class="btn-secondary" id="btnImgDownloadNow">حفظ PNG</button>
+        </div>
       </div>
     </div>
+  </div>
+
+  <div id="shareImgFullscreen" class="img-fullscreen-viewer hidden" role="dialog" aria-label="عرض الصورة بملء الشاشة">
+    <img id="shareImgFullscreenImg" alt="صورة النوتة بملء الشاشة">
   </div>
 
   <!-- Menu Sheet -->
@@ -1406,21 +1490,62 @@
       var imgPreview = document.getElementById('shareImgPreview');
       var statusEl = document.getElementById('shareImgStatus');
       var btnShareNow = document.getElementById('btnImgShareNow');
+      var btnCopyNow = document.getElementById('btnImgCopyNow');
       var btnDownloadNow = document.getElementById('btnImgDownloadNow');
+      var fullscreenOverlay = document.getElementById('shareImgFullscreen');
+      var fullscreenImg = document.getElementById('shareImgFullscreenImg');
       var btnToggleCost = document.getElementById('btnImgToggleCost');
       var themeBtns = modalImg ? modalImg.querySelectorAll('[data-img-theme]') : [];
 
       if (!btnOpenImg || !modalImg || !imgPreview) return;
 
-      function setStatus(msg) {
+      function setStatus(msg, kind, bdiText) {
         if (!statusEl) return;
+        statusEl.classList.remove('is-success', 'is-error');
         if (!msg) {
           statusEl.textContent = '';
           statusEl.classList.add('hidden');
-        } else {
-          statusEl.textContent = msg;
-          statusEl.classList.remove('hidden');
+          return;
         }
+        statusEl.textContent = '';
+        statusEl.appendChild(document.createTextNode(msg));
+        if (bdiText) {
+          statusEl.appendChild(document.createTextNode(' '));
+          var bdi = document.createElement('bdi');
+          bdi.setAttribute('dir', 'ltr');
+          bdi.textContent = bdiText;
+          statusEl.appendChild(bdi);
+        }
+        if (kind === 'success') statusEl.classList.add('is-success');
+        if (kind === 'error') statusEl.classList.add('is-error');
+        statusEl.classList.remove('hidden');
+      }
+
+      function setBusy(busy) {
+        if (btnShareNow) btnShareNow.disabled = !!busy;
+        if (btnCopyNow) btnCopyNow.disabled = !!busy;
+        if (btnDownloadNow) btnDownloadNow.disabled = !!busy;
+      }
+
+      function isNativeCapacitor() {
+        var cap = window.Capacitor;
+        if (!cap) return false;
+        try {
+          if (typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) return true;
+          if (typeof cap.getPlatform === 'function' && cap.getPlatform() !== 'web') return true;
+        } catch (e) {}
+        return false;
+      }
+
+      function buildAsciiSafeFilename() {
+        var datePart = '';
+        if (state.data && state.data.date) {
+          datePart = String(state.data.date)
+            .replace(/[^0-9a-zA-Z]+/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        }
+        return 'al-qiyassat-' + (datePart ? (datePart + '-') : '') + Date.now() + '.png';
       }
 
       function formatUnitSpacing(str) {
@@ -1682,13 +1807,19 @@
 
       function buildFilename(data) {
         var base = String(data.title || 'qiyassat-note')
-          .replace(/[\\\/:*?\x22<>|\r\n]+/g, ' ')
+          .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+          .replace(/[\\\/:*?\x22<>|\r\n\t]+/g, ' ')
           .replace(/\s+/g, '-')
-          .replace(/^-+|-+$/g, '')
-          .slice(0, 48);
+          .replace(/-+/g, '-')
+          .replace(/^[.-]+|[.-]+$/g, '')
+          .slice(0, 48)
+          .replace(/-+$/g, '');
         if (!base) base = 'qiyassat-note';
         if (data.date) {
-          var d = String(data.date).replace(/[\/\\: ]+/g, '-');
+          var d = String(data.date)
+            .replace(/[\/\\: \u200e\u200f]+/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-+|-+$/g, '');
           return base + '-' + d + '.png';
         }
         return base + '.png';
@@ -2072,9 +2203,12 @@
         state.filename = buildFilename(state.data);
         state.dataUrl = canvas.toDataURL('image/png');
         imgPreview.src = state.dataUrl;
+        var capturedDataUrl = state.dataUrl;
         state.blob = null;
         if (canvas.toBlob) {
-          canvas.toBlob(function (b) { state.blob = b; }, 'image/png');
+          canvas.toBlob(function (b) {
+            if (state.dataUrl === capturedDataUrl && b) state.blob = b;
+          }, 'image/png');
         }
       }
 
@@ -2103,75 +2237,192 @@
         }
       }
 
+      function openFullscreenPreview() {
+        if (!fullscreenOverlay || !fullscreenImg || !state.dataUrl) return;
+        fullscreenImg.src = state.dataUrl;
+        fullscreenOverlay.classList.toggle('is-light', state.theme === 'light');
+        fullscreenOverlay.classList.remove('hidden');
+      }
+
+      function closeFullscreenPreview() {
+        if (!fullscreenOverlay) return;
+        fullscreenOverlay.classList.add('hidden');
+      }
+
       function closeShareImageModal() {
+        closeFullscreenPreview();
         modalImg.classList.add('hidden');
       }
 
-      function triggerBrowserDownload(blob, filename) {
-        var url = URL.createObjectURL(blob);
+      function triggerBrowserDownload(blob, dataUrl, filename) {
+        var href = '';
+        var revoke = false;
+        try {
+          if (blob && window.URL && URL.createObjectURL) {
+            href = URL.createObjectURL(blob);
+            revoke = true;
+          }
+        } catch (e) {}
+        if (!href) href = dataUrl;
         var a = document.createElement('a');
-        a.href = url;
+        a.href = href;
         a.download = filename;
         a.rel = 'noopener';
+        a.style.display = 'none';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        if (revoke) {
+          setTimeout(function () {
+            try { URL.revokeObjectURL(href); } catch (e) {}
+          }, 5000);
+        }
+      }
+
+      function tryClipboardImageCopy(blob) {
+        if (!blob || !navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof window.ClipboardItem === 'undefined') {
+          return Promise.reject(new Error('clipboard-unsupported'));
+        }
+        try {
+          var payload = {};
+          payload['image/png'] = blob;
+          return navigator.clipboard.write([new ClipboardItem(payload)]);
+        } catch (err) {
+          return Promise.reject(err);
+        }
+      }
+
+      function writeCapacitorFile(fs, path, base64Data, directories) {
+        var idx = 0;
+        function attempt() {
+          if (idx >= directories.length) {
+            return Promise.reject(new Error('write-failed'));
+          }
+          var dir = directories[idx++];
+          return fs.writeFile({
+            path: path,
+            data: base64Data,
+            directory: dir,
+            recursive: true
+          }).then(function (res) {
+            if (res && res.uri) {
+              return { uri: res.uri, directory: dir, path: path };
+            }
+            if (typeof fs.getUri === 'function') {
+              return fs.getUri({ path: path, directory: dir }).then(function (u) {
+                return { uri: u && u.uri, directory: dir, path: path };
+              }).catch(function () {
+                return { uri: '', directory: dir, path: path };
+              });
+            }
+            return { uri: '', directory: dir, path: path };
+          }).catch(function () {
+            return attempt();
+          });
+        }
+        return attempt();
+      }
+
+      function copyImageNow() {
+        if (!state.dataUrl) return;
+        var blob = state.blob || dataUrlToBlob(state.dataUrl);
+        setBusy(true);
+        tryClipboardImageCopy(blob).then(function () {
+          setBusy(false);
+          setStatus('تم نسخ الصورة — افتح واتساب أو أي تطبيق واضغط لصق.', 'success');
+        }).catch(function () {
+          setBusy(false);
+          setStatus('تعذر نسخ الصورة تلقائياً. اضغط على الصورة بالأعلى لفتحها بملء الشاشة وتصويرها.', 'error');
+        });
       }
 
       function shareImageNow() {
         if (!state.dataUrl) return;
         var blob = state.blob || dataUrlToBlob(state.dataUrl);
         var fname = state.filename || 'qiyassat-note.png';
+        var asciiName = buildAsciiSafeFilename();
         var shareTitle = (state.data && state.data.title) ? state.data.title : 'القياسات';
         var base64Data = state.dataUrl.split(',')[1];
+        var cap = window.Capacitor;
 
-        try {
-          if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
-            var file = new File([blob], fname, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file], title: shareTitle }).catch(function (err) {
-                if (!err || err.name !== 'AbortError') {
-                  shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle);
-                }
-              });
+        function tryClipboardFallback() {
+          setBusy(true);
+          tryClipboardImageCopy(blob).then(function () {
+            setBusy(false);
+            setStatus('تم نسخ الصورة للحافظة — افتح واتساب أو أي تطبيق واضغط لصق.', 'success');
+          }).catch(function () {
+            setBusy(false);
+            if (!isNativeCapacitor()) {
+              try {
+                triggerBrowserDownload(blob, state.dataUrl, fname);
+                setStatus('تم تنزيل الصورة:', 'success', fname);
+                return;
+              } catch (e) {}
+            }
+            setStatus('اضغط على الصورة بالأعلى لفتحها بملء الشاشة ومشاركتها كلقطة نظيفة.', 'error');
+          });
+        }
+
+        // 1) Custom native bridge if present
+        var media = cap && cap.Plugins && cap.Plugins.AlQiyassatMedia;
+        if (media && typeof media.sharePng === 'function') {
+          setBusy(true);
+          setStatus('جاري فتح قائمة المشاركة...');
+          media.sharePng({ base64: base64Data, filename: fname, title: shareTitle }).then(function () {
+            setBusy(false);
+            setStatus('');
+          }).catch(function () {
+            setBusy(false);
+            tryClipboardFallback();
+          });
+          return;
+        }
+
+        // 2) Official Capacitor Filesystem + Share plugins (ASCII-safe cache file)
+        var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
+        var sh = cap && cap.Plugins && cap.Plugins.Share;
+        if (fs && sh && typeof fs.writeFile === 'function' && typeof sh.share === 'function') {
+          setBusy(true);
+          setStatus('جاري تجهيز الصورة للمشاركة...');
+          writeCapacitorFile(fs, asciiName, base64Data, ['CACHE', 'EXTERNAL_CACHE', 'DATA']).then(function (info) {
+            if (!info || !info.uri) throw new Error('no-uri');
+            return sh.share({ title: shareTitle, files: [info.uri] }).catch(function () {
+              return sh.share({ title: shareTitle, url: info.uri });
+            });
+          }).then(function () {
+            setBusy(false);
+            setStatus('');
+          }).catch(function () {
+            setBusy(false);
+            tryClipboardFallback();
+          });
+          return;
+        }
+
+        // 3) Web Share API Level 2 (ASCII-safe filename for Android compatibility)
+        if (typeof File !== 'undefined' && typeof navigator.share === 'function') {
+          try {
+            var file = new File([blob], asciiName, { type: 'image/png' });
+            var canShareFiles = (typeof navigator.canShare === 'function')
+              ? navigator.canShare({ files: [file] })
+              : true;
+            if (canShareFiles) {
+              var sharePromise = navigator.share({ files: [file], title: shareTitle });
+              if (sharePromise && typeof sharePromise.then === 'function') {
+                sharePromise.catch(function (err) {
+                  if (!err || err.name !== 'AbortError') {
+                    tryClipboardFallback();
+                  }
+                });
+                return;
+              }
               return;
             }
-          }
-        } catch (e) {}
-
-        shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle);
-      }
-
-      function shareViaCapacitorOrFallback(base64Data, blob, fname, shareTitle) {
-        try {
-          var cap = window.Capacitor;
-          var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
-          var sh = cap && cap.Plugins && cap.Plugins.Share;
-          if (fs && sh && fs.writeFile && sh.share) {
-            fs.writeFile({
-              path: fname,
-              data: base64Data,
-              directory: 'CACHE'
-            }).then(function (res) {
-              var uri = res && res.uri;
-              if (!uri) throw new Error('no-uri');
-              return sh.share({ title: shareTitle, files: [uri] }).catch(function () {
-                return sh.share({ title: shareTitle, url: uri });
-              });
-            }).catch(function () {
-              downloadImageNow();
-            });
-            return;
-          }
-        } catch (e) {}
-
-        try {
-          triggerBrowserDownload(blob, fname);
-          setStatus('تم تجهيز الصورة للمشاركة. إذا لم يفتح الحفظ، اضغط مطولاً على الصورة بالأعلى.');
-        } catch (e) {
-          setStatus('اضغط مطولاً على الصورة بالأعلى لحفظها أو مشاركتها.');
+          } catch (e) {}
         }
+
+        // 4) Clipboard copy fallback / browser download / fullscreen clean card
+        tryClipboardFallback();
       }
 
       function downloadImageNow() {
@@ -2179,33 +2430,59 @@
         var blob = state.blob || dataUrlToBlob(state.dataUrl);
         var fname = state.filename || 'qiyassat-note.png';
         var base64Data = state.dataUrl.split(',')[1];
+        var cap = window.Capacitor;
 
-        try {
-          var cap = window.Capacitor;
-          var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
-          var isNative = cap && cap.isNativePlatform && cap.isNativePlatform();
-          if (isNative && fs && fs.writeFile) {
-            fs.writeFile({
-              path: 'AlQiyassat/' + fname,
-              data: base64Data,
-              directory: 'DOCUMENTS',
-              recursive: true
-            }).then(function () {
-              setStatus('تم حفظ الصورة في: المستندات / AlQiyassat');
-            }).catch(function () {
-              triggerBrowserDownload(blob, fname);
-              setStatus('تم بدء حفظ الصورة. أو اضغط مطولاً على الصورة لحفظها.');
-            });
-            return;
+        function fallbackSaveOrCopy() {
+          if (!isNativeCapacitor()) {
+            try {
+              triggerBrowserDownload(blob, state.dataUrl, fname);
+              setStatus('تم بدء تنزيل الصورة:', 'success', fname);
+              return;
+            } catch (e) {}
           }
-        } catch (e) {}
-
-        try {
-          triggerBrowserDownload(blob, fname);
-          setStatus('تم بدء تنزيل الصورة (' + fname + ') — أو اضغط مطولاً عليها لحفظها.');
-        } catch (e) {
-          setStatus('اضغط مطولاً على الصورة بالأعلى لحفظها.');
+          setBusy(true);
+          tryClipboardImageCopy(blob).then(function () {
+            setBusy(false);
+            setStatus('تم نسخ الصورة للحافظة — الصقها في الملاحظات أو واتساب لحفظها.', 'success');
+          }).catch(function () {
+            setBusy(false);
+            setStatus('اضغط على الصورة بالأعلى لفتحها بملء الشاشة وحفظها.', 'error');
+          });
         }
+
+        // 1) Custom native MediaStore bridge if present
+        var media = cap && cap.Plugins && cap.Plugins.AlQiyassatMedia;
+        if (media && typeof media.savePng === 'function') {
+          setBusy(true);
+          setStatus('جاري حفظ الصورة في المعرض...');
+          media.savePng({ base64: base64Data, filename: fname }).then(function (res) {
+            setBusy(false);
+            var savedPath = (res && res.path) ? res.path : ('Pictures/AlQiyassat/' + fname);
+            setStatus('تم حفظ الصورة في المعرض:', 'success', savedPath);
+          }).catch(function () {
+            setBusy(false);
+            fallbackSaveOrCopy();
+          });
+          return;
+        }
+
+        // 2) Official Capacitor Filesystem plugin if installed
+        var fs = cap && cap.Plugins && cap.Plugins.Filesystem;
+        if (fs && typeof fs.writeFile === 'function') {
+          setBusy(true);
+          setStatus('جاري حفظ الصورة...');
+          var targetPath = 'AlQiyassat/' + fname;
+          writeCapacitorFile(fs, targetPath, base64Data, ['DOCUMENTS', 'EXTERNAL_STORAGE', 'DATA']).then(function (info) {
+            setBusy(false);
+            setStatus('تم حفظ الصورة في:', 'success', (info.directory === 'DOCUMENTS' ? 'Documents/' : '') + targetPath);
+          }).catch(function () {
+            setBusy(false);
+            fallbackSaveOrCopy();
+          });
+          return;
+        }
+
+        fallbackSaveOrCopy();
       }
 
       btnOpenImg.addEventListener('click', openShareImageModal);
@@ -2236,7 +2513,17 @@
       }
 
       if (btnShareNow) btnShareNow.addEventListener('click', shareImageNow);
+      if (btnCopyNow) btnCopyNow.addEventListener('click', copyImageNow);
       if (btnDownloadNow) btnDownloadNow.addEventListener('click', downloadImageNow);
+      imgPreview.addEventListener('click', openFullscreenPreview);
+      if (fullscreenOverlay) {
+        fullscreenOverlay.addEventListener('click', closeFullscreenPreview);
+      }
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && fullscreenOverlay && !fullscreenOverlay.classList.contains('hidden')) {
+          closeFullscreenPreview();
+        }
+      });
     })();
   </script>
 </body>
