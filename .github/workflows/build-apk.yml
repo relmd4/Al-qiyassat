@@ -1,71 +1,170 @@
-name: Build APK (القياسات)
+name: Build Signed APK (Al-qiyassat)
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main ]
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
-  build-android-apk:
-    name: Build Android Debug APK
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Setup Java 17 (Temurin)
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
-      - name: Accept Android SDK licenses
-        shell: bash
+      - name: Verify keystore in repository root
         run: |
-          if [ -n "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          elif [ -n "${ANDROID_SDK_ROOT:-}" ] && [ -x "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          if [ ! -f "al-qiyassat.keystore" ]; then
+            echo "ERROR: al-qiyassat.keystore not found in repository root!" >&2
+            exit 1
           fi
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci || npm install
 
-      - name: Add Android platform if missing
-        shell: bash
+      - name: Prepare Android project
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
 
-      - name: Sync web assets with Capacitor
+      - name: Run setup script if present
+        run: |
+          if [ -f "scripts/setup-android.js" ]; then
+            node scripts/setup-android.js
+          fi
+
+      - name: Sync Capacitor Android project
         run: npx cap sync android
 
-      - name: Configure app name, dark bars, RTL and icons
-        run: node scripts/setup-android.js
+      - name: Copy app icons
+        run: |
+          if [ -d "android-icons" ]; then
+            for dir in android-icons/mipmap-*; do
+              if [ -d "$dir" ]; then
+                name=$(basename "$dir")
+                mkdir -p "android/app/src/main/res/$name"
+                cp -f "$dir"/*.png "android/app/src/main/res/$name/" 2>/dev/null || true
+              fi
+            done
+          fi
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
+      - name: Configure persistent signing and versionCode
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, sys
 
-      - name: Build Debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+          ks_path = os.path.abspath("al-qiyassat.keystore")
+          if not os.path.isfile(ks_path):
+              print("ERROR: al-qiyassat.keystore not found in repository root.", file=sys.stderr)
+              sys.exit(1)
 
-      - name: Upload APK artifact
+          gradle_path = "android/app/build.gradle"
+          with open(gradle_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          run_num = os.environ.get("RUN_NUMBER", "1")
+          content, vc_count = re.subn(r"(\bversionCode\s+)\d+", rf"\g<1>{run_num}", content, count=1)
+          if vc_count == 0:
+              print("WARNING: versionCode not found in build.gradle", file=sys.stderr)
+          content = re.sub(r'(\bversionName\s+)"[^"]*"', rf'\g<1>"1.0.{run_num}"', content, count=1)
+
+          signing_block = (
+              "    signingConfigs {\n"
+              "        release {\n"
+              '            storeFile file(System.getenv("RELEASE_KEYSTORE_PATH"))\n'
+              '            storePassword System.getenv("KEYSTORE_PASSWORD")\n'
+              '            keyAlias System.getenv("KEY_ALIAS")\n'
+              '            keyPassword System.getenv("KEY_PASSWORD")\n'
+              "        }\n"
+              "    }\n\n"
+          )
+
+          if "signingConfigs" not in content:
+              content, sc_count = re.subn(r"(?m)^(\s*buildTypes\s*\{)", signing_block + r"\1", content, count=1)
+              if sc_count == 0:
+                  print("ERROR: Could not find buildTypes block in build.gradle", file=sys.stderr)
+                  sys.exit(1)
+          elif "release {" not in content[content.index("signingConfigs"):]:
+              content, sc_count = re.subn(
+                  r"(\bsigningConfigs\s*\{)",
+                  r"\1\n        release {\n"
+                  r'            storeFile file(System.getenv("RELEASE_KEYSTORE_PATH"))\n'
+                  r'            storePassword System.getenv("KEYSTORE_PASSWORD")\n'
+                  r'            keyAlias System.getenv("KEY_ALIAS")\n'
+                  r'            keyPassword System.getenv("KEY_PASSWORD")\n'
+                  r"        }",
+                  content,
+                  count=1,
+              )
+
+          if "signingConfig signingConfigs.release" not in content:
+              bt_match = re.search(r"\bbuildTypes\s*\{", content)
+              if not bt_match:
+                  print("ERROR: Could not find buildTypes block in build.gradle", file=sys.stderr)
+                  sys.exit(1)
+              depth = 0
+              start = bt_match.end() - 1
+              end = len(content)
+              for i in range(start, len(content)):
+                  if content[i] == "{":
+                      depth += 1
+                  elif content[i] == "}":
+                      depth -= 1
+                      if depth == 0:
+                          end = i + 1
+                          break
+              bt_slice = content[start:end]
+              bt_patched, rel_count = re.subn(
+                  r"(\brelease\s*\{)",
+                  r"\1\n            signingConfig signingConfigs.release",
+                  bt_slice,
+                  count=1,
+              )
+              if rel_count == 0:
+                  print("ERROR: Could not find release block inside buildTypes in build.gradle", file=sys.stderr)
+                  sys.exit(1)
+              content = content[:start] + bt_patched + content[end:]
+
+          with open(gradle_path, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          print(f"Configured direct signing and bumped versionCode={run_num}, versionName=1.0.{run_num}")
+          PYEOF
+
+      - name: Build Signed Release APK
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ github.workspace }}/al-qiyassat.keystore
+          KEYSTORE_PASSWORD: "WJjdsuuMlcnHAsVG54tfnUXK"
+          KEY_ALIAS: "alqiyassat-key"
+          KEY_PASSWORD: "WJjdsuuMlcnHAsVG54tfnUXK"
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          ls -la app/build/outputs/apk/release/
+          if ls app/build/outputs/apk/release/*unsigned*.apk 1> /dev/null 2>&1; then
+            echo "ERROR: APK is unsigned! Check signingConfig." >&2
+            exit 1
+          fi
+
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Qiyassat-v1.0-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+          name: Al-qiyassat-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
